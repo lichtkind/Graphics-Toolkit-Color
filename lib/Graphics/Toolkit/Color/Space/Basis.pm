@@ -20,7 +20,7 @@ sub new {
     return 'space family dan only be a string' if defined $family and ref $family;
     return 'axis role description has to be provided with a family name' if defined($axis_role_names) and not defined($family);
     return 'axis role description has to have same length as axis names' 
-		if defined $axis_role_names and (ref $axis_role_names ne 'ARRAY' or @$axis_role_names != @$axis_long_names);
+        if defined $axis_role_names and (ref $axis_role_names ne 'ARRAY' or @$axis_role_names != @$axis_long_names);
 
     my @iterator         = 0 .. $#axis_long_name;
     my %long_name_order  = map { $axis_long_name[$_] => $_ }  @iterator;
@@ -33,8 +33,8 @@ sub new {
     %role_name_order = map { $axis_role_names->[$_] => $_ } @iterator if defined $axis_role_names;
 
     bless { space_name => $space_name, alias_name => $alias_name,
-		    normal_name => normalize_name('',$space_name), normal_alias => normalize_name('',$alias_name),
-		    space_family_name => $family // '', 
+            normal_name => normalize_name('',$space_name), normal_alias => normalize_name('',$alias_name),
+            space_family_name => $family // '', 
             axis_long_name  => \@axis_long_name,         long_name_order => \%long_name_order,
             axis_short_name => \@axis_short_name,       short_name_order => \%short_name_order,
             axis_role_name  =>  $axis_role_names // [],  role_name_order => \%role_name_order,
@@ -43,7 +43,7 @@ sub new {
 }
 sub _color_key_shortcut { lc substr($_[0], 0, 1) if defined $_[0] }
 sub _axis_names_case_sensitive {
-	my @axis_names = @_;
+    my @axis_names = @_;
 }
 
 #### getter ############################################################
@@ -72,9 +72,9 @@ sub is_name          {   # --> ?                     # is this a valid name of t
 sub normalize_name {
     my ($self, $name) = @_;
     return $name unless defined $name;
-	$name = uc $name;
-	$name =~ tr/_ .-//d; # '-' has to be last
-	return $name;
+    $name = uc $name;
+    $name =~ tr/_ .-//d; # '-' has to be last
+    return $name;
 }
 
 sub is_long_axis_name  { (defined $_[1] and exists $_[0]->{'long_name_order'}{ lc $_[1] }) ? 1 : 0 }  # ~long_name  --> ?
@@ -144,7 +144,7 @@ sub tuple_from_hash {
     return unless $self->is_hash( $value_hash );
     my $values = [ (0) x $self->axis_count ];
     for my $key (keys %$value_hash) {
-		$values->[ $self->pos_from_axis_name( $key ) ] = $value_hash->{ $key };
+        $values->[ $self->pos_from_axis_name( $key ) ] = $value_hash->{ $key };
     }
     return $values;
 }
@@ -153,7 +153,7 @@ sub tuple_from_partial_hash {
     return unless $self->is_partial_hash( $value_hash );
     my $values = [];
     for my $key (keys %$value_hash) {
-		$values->[ $self->pos_from_axis_name( $key ) ] = $value_hash->{ $key };
+        $values->[ $self->pos_from_axis_name( $key ) ] = $value_hash->{ $key };
     }
     return $values;
 }

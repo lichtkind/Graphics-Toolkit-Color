@@ -4,7 +4,7 @@ TODO:
     
  = 2.4:
    + 4 LMS variants
-   + LMS support, Mochado/Brettel
+   + LMS support, Machado/Brettel
    + gamut mapping
    + delta_e method difference
    + contrast ratio (calc)

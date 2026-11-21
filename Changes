@@ -1,15 +1,17 @@
-2.30   2026-07-20   lichtkind
+2.30   2026-12-20   lichtkind
 -------
-    * = big feature release: +4 spaces, +5 methods, +48 args, +2 formats
+    * = big feature release: +4 spaces, +6 methods, +58 args, +2 formats
     * + spaces: xyY, YCbCr, XYB, ICtCp
     * + space alias Yxy and HCL, made HSB into alias (real spaces are 34 now)
     * + method: cubehelix (args: gamma, amplitude, rotations, steps, tilt, raw, in) (7)
-    * + method: derive to substitute add_value and set_value (args: set, multiply, add, range, raw, in) (12)
-    * + designer methods: lightness, saturation (args: set, multiply, add, raw, in) (10)
-    * + method: random with args: 'in', 'raw', 'mean' and 'variance' (4)
+    * + method: derive to substitute add_value and set_value 
+                (args: set, multiply, add, around, range, raw, in) (7)
+    * + designer methods: lightness, saturation, hue (3)
+                   (args: set, multiply, add, around, raw, in) (21)
+    * + method: random with args: 'in', 'raw', 'distro', 'mean' and 'variance' (5)
     * + argument 'position' in 'gradient' (1)
     * + argument 'raw' for 'lighten','darken','saturate','desaturate',
-                           'tint','tone','shade', 'tone_curve','mix','invert',
+                           'tint','tone','shade', 'apply','mix','invert',
                            'complement','analogous','gradient','cluster' (14)
     * + read color def with alpha channel
     * + format 'plain_object', 'plain_object_string' (culori)

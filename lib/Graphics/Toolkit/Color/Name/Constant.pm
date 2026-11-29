@@ -576,11 +576,11 @@ use warnings;
     'yellow4'             => [ 139, 139,   0,  60, 100,  27 ],
  },{ # https://www.w3schools.com/colors/colors_trends.asp
     'marsala'             => [ 149,  82,  81,   1,  30,  45 ], # best 2015-2000
-    'radiandorchid'       => [ 181, 101, 167, 311,  35,  55 ],
+    'radiantorchid'       => [ 181, 101, 167, 311,  35,  55 ],
     'emerald'             => [   0, 155, 119, 166, 100,  30 ],
     'tangerinetango'      => [ 221,  65,  36,   9,  73,  50 ],
-    'honeysucle'          => [ 214,  80, 118, 343,  62,  58 ],
-#    'turquoise'           => [  69, 184, 172, 174,  45,  50 ],
+    'honeysuckle'         => [ 214,  80, 118, 343,  62,  58 ],
+#   'turquoise'           => [  69, 184, 172, 174,  45,  50 ],
     'mimosa'              => [ 239, 192,  80,  42,  83,  63 ],
     'blueizis'            => [  91,  94, 166, 238,  30,  50 ],
     'chilipepper'         => [ 155,  27,  48, 350,  70,  36 ],
@@ -838,7 +838,7 @@ turquoise3, turquoise4, violet, violetred, violetred1, violetred2,
 violetred3, violetred4, wheat, wheat1, wheat2, wheat3, wheat4, whitesmoke,
 yellow1, yellow2, yellow3, yellow4, yellowgreen
 
-marsala, radiandorchid, emerald, tangerinetango, honeysucle, turquoise,
+marsala, radiantorchid, emerald, tangerinetango, honeysuckle, turquoise,
 mimosa, blueizis, chilipepper, sanddollar, blueturquoise, tigerlily,
 aquasky, truered, fuchsiarose, ceruleanblue, rosequartz, peachecho,
 serenity, snorkelblue, limpetshell, lilacgrey, icedcoffee, fiesta,

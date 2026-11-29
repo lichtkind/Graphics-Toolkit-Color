@@ -13,6 +13,7 @@
     * + argument 'raw' for 'lighten','darken','saturate','desaturate',
                            'tint','tone','shade', 'apply','mix','invert',
                            'complement','analogous','gradient','cluster' (14)
+    * + argument: 'scheme' as alias for 'from' in 'name' and 'closest_name'
     * + read color def with alpha channel
     * + format 'plain_object', 'plain_object_string' (culori)
     * + error on bad scheme name

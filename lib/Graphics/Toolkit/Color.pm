@@ -144,7 +144,7 @@ sub values       {
 sub name         {
     my ($self, @args) = @_;
     return $self->values_object->name unless @args;
-    my $arg = _split_named_args( \@args, 'from', [], {from => 'default', all => 0, full => 0, distance => 0}, {distance => 'd'});
+    my $arg = _split_named_args( \@args, 'from', [], {from => 'default', all => 0, full => 0, distance => 0}, {distance => 'd'}, {from => 'scheme'});
     my $help = 'The method "name" returns one, several or no (empty) color name strings and accepts four named, optional arguments: '.
                '"from" (scheme name - default arg), "all" (color names), "full" (name) and "distance" (or "d")!';
     return error($arg.$help.$POD_link) unless ref $arg;
@@ -153,7 +153,7 @@ sub name         {
 
 sub closest_name {
     my ($self, @args) = @_;
-    my $arg = _split_named_args( \@args, 'from', [], {from => 'default', all => 0, full => 0});
+    my $arg = _split_named_args( \@args, 'from', [], {from => 'default', all => 0, full => 0}, {from => 'scheme'});
     my $help = 'The method "closest_name" returns one or several (in an ARRAY) color name strings and in list context also '.
                 'the numeric distance and accepts three named, optional arguments: '.
                '"from" (scheme name - default arg), "all" (color names) and "full" (name)!';
@@ -243,26 +243,36 @@ my $xt_design_help = "Need value (0..1) as only positional or named argument ('s
 sub lightness {
     my ($self, @args) = @_;
     my $arg = _split_named_args( \@args, 'set', [], 
-               {set => undef, multiply => undef, add => undef, raw => 0, in => $design_default}, {multiply => 'x', add => 'by'});
+               {set => undef, multiply => undef, add => undef, origin => 'min', raw => 0, in => $design_default}, 
+               {multiply => 'x', add => 'by'});
     return error( $xt_design_help ) unless ref $arg;
     _new_from_value_obj( Graphics::Toolkit::Color::Calculator::lightness( $self->values_object, @$arg{qw/set x add in/} ) );
 } 
 sub saturation {
     my ($self, @args) = @_;
     my $arg = _split_named_args( \@args, 'set', [], 
-               {set => undef, multiply => undef, add => undef, raw => 0, in => $design_default}, {multiply => 'x', add => 'by'});
+               {set => undef, multiply => undef, add => undef, origin => 'min', raw => 0, in => $design_default}, 
+               {multiply => 'x', add => 'by'});
     return error( $xt_design_help ) unless ref $arg;
     _new_from_value_obj( Graphics::Toolkit::Color::Calculator::saturation( $self->values_object, @$arg{qw/set x add in/} ) );
-
+}
+sub hue {
+    my ($self, @args) = @_;
+    my $arg = _split_named_args( \@args, 'set', [], 
+               {set => undef, multiply => undef, add => undef, origin => 'min', raw => 0, in => $design_default}, 
+               {multiply => 'x', add => 'by'});
+    return error( $xt_design_help ) unless ref $arg;
+    _new_from_value_obj( Graphics::Toolkit::Color::Calculator::hue( $self->values_object, @$arg{qw/set x add in/} ) );
 }
 
 # --- low level complex API ---
 sub derive {
     my ($self, @args) = @_;
     my $arg = _split_named_args( \@args, undef, [], 
-               {set => undef, multiply => undef, add => undef, range => undef, raw => 0, in => undef}, {multiply => 'x', add => 'by'} ); 
+               {set => undef, multiply => undef, add => undef, origin => 'min', range => undef, raw => 0, in => undef}, 
+               {multiply => 'x', add => 'by'} ); 
     my $help = 'The method "derive" returns a GTC object with values that are calculated using in part the values of the given color. '.
-               'Its named and optional arguments are: "set", "add", "multiply" and "in" (color space name - default OKHSL)!';
+               'Its named and optional arguments are: "set", "add", "multiply", "origin", "range", "raw" and "in" (color space name - default OKHSL)!';
     return error($arg.$help.$POD_link) unless ref $arg;
     my $result = Graphics::Toolkit::Color::Calculator::derive( $self->values_object, @$arg{qw/set multiply add range raw in/}, $design_default );
     return error($result.$help.$POD_link) unless ref $result;

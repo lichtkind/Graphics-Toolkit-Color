@@ -7,12 +7,11 @@ Graphics::Toolkit::Color::Manual::Calculation - reference of single color calcul
 =head1 SYNOPSIS
 
 This L<manual|Graphics::Toolkit::Color::Manual> page contains the most
-detailed description of the fourteen methods that produce a GTC color object
+detailed description of the fifteen methods that produce a GTC color object
 which in some fashion is related to the current one (caller or invocant): 
-L</lighten>, L</darken>, L</lightness>,
-L</saturate>, L</desaturate>, L</saturation>, L</derive>,
-L</invert>, L</apply>, L</random>
-L</tint>, L</tone>, L</shade> and L</mix>.
+L</lighten>, L</darken>, L</saturate>, L</desaturate>, L</tint>, L</tone>, L</shade>,
+L</lightness>, L</saturation>, L</hue>, L</derive>,
+L</invert>, L</apply>, L</random> and L</mix>.
 Because caller and result are GTC objects, chaining like this is possible:
 
     $color->derive( set => {saturation => 5} )->invert->mix( to => 'green' );
@@ -26,42 +25,46 @@ if arguments are not used as described here.
 
 =head1 METHODS
 
-There are two ways how one might categorize these 14 methods: by complexity or signature.
+There are two ways how one might categorize these 15 methods: by complexity or signature.
 The first way would be to differentiate between the few complex and powerful low level methods
 on the one hand and the many high level methods that have less power and less arguments on the other.
-The latter are also called: "designer API", since they cater to a usage designers prefer:
+The latter form the so called: "designer API", since they cater to a usage designers prefer:
 methods with a clear name that fits its single purpose well. 
-These methods are L</lighten>, L</darken>, L</lightness>,
-L</saturate>, L</desaturate>, L</saturation>, L</tint>, L</tone>, L</shade>. All their functionality
-can be achieved without any effort by using L</derive> and L</mix>. With some extra math sprinkled in -
-the same holds true for L</invert>, L</random> and some might say even L</mix>.
+These methods are L</lighten>, L</darken>, L</saturate>, L</desaturate>, L</tint>, L</tone>, L</shade>,
+but also L</lightness>, L</saturation> and L</hue>. All their functionality
+can be achieved without any effort by using L</derive> and L</mix>.
+In order to emulate L</invert>, L</random> even L</mix>, just by using L</derive>,
+some extra math is needed.
 So strictly speaking programmers would just need L</apply> and L</derive>,
 but luckily this library is not only about functionality but also convenience.
 
 The methods can also be divided into three groups, just by looking
 at their signature. The first seven methods: L</lighten>, L</darken>, 
 L</saturate>, L</desaturate>, L</tint>, L</tone> and L</shade>
-accept beside C<in> and C<raw> also the argument 
+accept beside L<in|Graphics::Toolkit::Color::Manual::Argument/in> and 
+L<raw|Graphics::Toolkit::Color::Manual::Argument/raw> also the argument 
 L<by|Graphics::Toolkit::Color::Manual::Argument/by> (0..1),
 which is required and the default argument there.
 Default argument refers to the habit of all GTC methods to accept
 named arguments or one sole positional argument which is a mere shortcut
 for providing the most important, named argument, the default argument.
 
-The second group consists of: L</lightness> and L</saturation>, which
+The second group consists of: L</lightness>, L</saturation>  and L</hue>, which
 additionally accept L<set|Graphics::Toolkit::Color::Manual::Argument/set> (number)
-and L<multiply|Graphics::Toolkit::Color::Manual::Argument/multiply> (number).
+L<multiply|Graphics::Toolkit::Color::Manual::Argument/multiply> (number) and 
+C<origin> (number or string constant).
 For them C<set> is the default argument but none is required.
 L</derive> is very similar, but with more powerful C<set>, C<multiply> 
-and C<by> arguments and it additionally accepts a 
+and C<by> arguments and it additionally accepts the 
 L<Graphics::Toolkit::Color::Manual::Argument/range> argument.
 
-The third group consists of the methods: L</apply>, L</random>, 
-L</mix> and L</invert> which do not fit into a simple pattern. 
+The third group consists of the four methods: L</apply>, L</random>, 
+L</mix> and L</invert> which do not fit into a simple pattern of arguments.
 
 All fourteen color calculation methods have in common that they accept the arguments 
 L<in|Graphics::Toolkit::Color::Manual::Argument/in> (color space name) and 
 L<raw|Graphics::Toolkit::Color::Manual::Argument/raw> (pseudo bool).
+
 C<in> sets the color space the operation is computed in, which in most 
 cases defaults to the perceptually uniform 
 L<OKHSL|Graphics::Toolkit::Color::Manual::Space/OKHSL> space.

@@ -21,7 +21,7 @@ is( ref Graphics::Toolkit::Color::Space::Hub::get_space('RGB'),  $space_ref, 'RG
 is( Graphics::Toolkit::Color::Space::Hub::is_space_name($_),   1, "found $_ color space") for @space_names;
 
 my @names = Graphics::Toolkit::Color::Space::Hub::all_space_names();
-is( int @names,  $space_names, 'intalled 33 space names + 16 aliases');
+is( int @names,  $space_names, 'installed 33 space names + 16 aliases');
 is( Graphics::Toolkit::Color::Space::Hub::is_space_name($_),      1, "$_ is a space name") for @names;
 
 my $Tspace = Graphics::Toolkit::Color::Space->new( axis => [qw/one two three/], range => 10 );
@@ -33,7 +33,7 @@ is( $ret, 1, "could add test color space");
 is( Graphics::Toolkit::Color::Space::Hub::is_space_name('OTT'),          1, 'test space was installed');
 is( Graphics::Toolkit::Color::Space::Hub::get_space('OTT'),   $Tspace, 'got access to test space');
 @names = Graphics::Toolkit::Color::Space::Hub::all_space_names();
-is( int @names, $space_names+1, 'intalled 34st space name');
+is( int @names, $space_names+1, 'installed 34st space name');
 is( ref Graphics::Toolkit::Color::Space::Hub::remove_space('TTT'), '', 'try to delete unknown space');
 
 is( ref Graphics::Toolkit::Color::Space::Hub::remove_space('OTT'), $space_ref, 'removed test space');
@@ -42,7 +42,7 @@ is( Graphics::Toolkit::Color::Space::Hub::get_space('OTT'),        '', 'no acces
 is( ref Graphics::Toolkit::Color::Space::Hub::remove_space('OTT'), '', 'test space was already removed');
 is( Graphics::Toolkit::Color::Space::Hub::is_space_name('OTT'),          0, 'test space is still gone');
 @names = Graphics::Toolkit::Color::Space::Hub::all_space_names();
-is( int @names, $space_names, 'intalled again only 20 space names');
+is( int @names, $space_names, 'installed again only 20 space names');
 
 my $rgb_name = Graphics::Toolkit::Color::Space::Hub::default_space_name();
 is( Graphics::Toolkit::Color::Space::Hub::is_space_name($rgb_name),             1, 'default space name is valid');

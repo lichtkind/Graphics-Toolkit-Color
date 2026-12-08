@@ -93,28 +93,52 @@ L<tone|Graphics::Toolkit::Color::Manual::Calculation/tone>,
 L<shade|Graphics::Toolkit::Color::Manual::Calculation/shade>,
 L<lightness|Graphics::Toolkit::Color::Manual::Calculation/lightness>,
 L<saturation|Graphics::Toolkit::Color::Manual::Calculation/saturation>,
+L<hue|Graphics::Toolkit::Color::Manual::Calculation/hue>,
 L<derive|Graphics::Toolkit::Color::Manual::Calculation/derive>,
 L<mix|Graphics::Toolkit::Color::Manual::Calculation/mix>. 
 The value may also be provided as a positional argument if it is the
 only one in all the methods except C<mix>. There you can also use the
-alias C<amount> instead of C<by>. Sometimes C<by> can be aliased with C<add>.
+alias C<amount> instead of C<by>. Sometimes C<by> can be aliased as C<add> when
+using L<lightness|Graphics::Toolkit::Color::Manual::Calculation/lightness>,
+L<saturation|Graphics::Toolkit::Color::Manual::Calculation/saturation>,
+L<hue|Graphics::Toolkit::Color::Manual::Calculation/hue> and
+L<derive|Graphics::Toolkit::Color::Manual::Calculation/derive>.
 
 =head2 multiply
 
 C<multiply> expects a number which will be used as a factor by methods:
 L<lightness|Graphics::Toolkit::Color::Manual::Calculation/lightness>,
 L<saturation|Graphics::Toolkit::Color::Manual::Calculation/saturation>,
-L<contrast|Graphics::Toolkit::Color::Manual::Calculation/contrast>,
-L<vibrance|Graphics::Toolkit::Color::Manual::Calculation/vibrance>,
+L<hue|Graphics::Toolkit::Color::Manual::Calculation/hue> and
 L<derive|Graphics::Toolkit::Color::Manual::Calculation/derive>.
+C<multiply> can be aliased as C<x>.
+
+=head2 origin
+
+C<origin> expects a floating point number or a string, which can be I<'min'>,
+I<'mid'> or I<'max'>. I<'min'> is an alias to the minimum value of the currently 
+active L</range>, I<'max'> to the maximum and I<'mid'> to the average between them.
+C<origin> functions as a modifier to the arguments L</by> and L</multiply>.
+The a positive argument value moves the result always away from the origin and a 
+negative argument value moves the result always towad  the origin, but never beyond.
+Same is true for multiplication via L</multiply>. When origin is zero and a C<<$color>>
+has the lightness of 0.4 then 
+
+    $color->lightness( add => 0.8 );  # result will be 1.2, without raw => 1, it is 1
+    $color->lightness( add => -0.5 ); # result will be always 0
+    $color->lightness( add => .1, origin => 0.5 ); # result is 0.3
+    $color->lightness( add => -.2, origin => .5 ); # result is 0.5
+    $color->lightness(   x =>   2, origin => .5 ); # result is 0.3
+    $color->lightness(   x =>  .5, origin => .5 ); # result is 0.45
+    $color->lightness(   x =>  -2, origin => .5 ); # result is 0.7
+    $color->lightness(   x => -.5, origin => .5 ); # result is 0.55
 
 =head2 set
 
 C<multiply> expects a number which will be used as a constant by methods:
 L<lightness|Graphics::Toolkit::Color::Manual::Calculation/lightness>,
 L<saturation|Graphics::Toolkit::Color::Manual::Calculation/saturation>,
-L<contrast|Graphics::Toolkit::Color::Manual::Calculation/contrast>,
-L<vibrance|Graphics::Toolkit::Color::Manual::Calculation/vibrance>,
+L<hue|Graphics::Toolkit::Color::Manual::Calculation/hue> and
 L<derive|Graphics::Toolkit::Color::Manual::Calculation/derive>.
 
 =head2 to

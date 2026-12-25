@@ -231,6 +231,7 @@ sub tone {
     return error( $design_help ) unless ref $arg;
     _new_from_value_obj( Graphics::Toolkit::Color::Calculator::tone( $self->values_object,  @$arg{qw/by raw in/} ) );
 }
+
 sub shade {
     my ($self, @args) = @_;
     my $arg = _split_named_args( \@args, 'by', ['by'], {in => $design_default, raw => 0});
@@ -266,6 +267,7 @@ sub hue {
 }
 
 # --- low level complex API ---
+
 sub derive {
     my ($self, @args) = @_;
     my $arg = _split_named_args( \@args, undef, [], 

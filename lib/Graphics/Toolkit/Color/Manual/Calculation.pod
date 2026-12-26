@@ -7,16 +7,17 @@ Graphics::Toolkit::Color::Manual::Calculation - reference of single color calcul
 =head1 SYNOPSIS
 
 This L<manual|Graphics::Toolkit::Color::Manual> page contains the most
-detailed description of the fifteen methods that produce a GTC color object
-which in some fashion is related to the current one (caller or invocant): 
-L</lighten>, L</darken>, L</saturate>, L</desaturate>, L</tint>, L</tone>, L</shade>,
+detailed description of the fifteen methods that produce a GTC color object,
+which is in some fashion related to the current one (caller or invocant):
+L</lighten>, L</darken>, L</saturate>, L</desaturate>,
 L</lightness>, L</saturation>, L</hue>, L</derive>,
-L</invert>, L</apply>, L</random> and L</mix>.
+L</tint>, L</tone>, L</shade>, L</mix>,
+L</invert>, L</apply> and L</random>.
 Because caller and result of these methods are GTC objects, chaining like this is possible:
 
     $color->derive( set => {saturation => 5} )->invert->mix( to => 'green' );
 
-Every L<parameter|Graphics::Toolkit::Color::Manual::Argument> and important 
+Every L<parameter|Graphics::Toolkit::Color::Manual::Argument> and important
 parameter combination will be explained in the dedicated chapter of a method,
 but the first few paragraphs will explain what all methods have in common,
 like the fact that they might trigger an L<error|Graphics::Toolkit::Color::Manual::Error>,
@@ -29,7 +30,7 @@ There are two ways how one might categorize these 15 methods: by complexity or s
 The first way would be to differentiate between the few complex and powerful low level methods
 on the one hand and the many high level methods that have less power and less arguments on the other.
 The latter form the so called: "designer API", since they cater to a usage designers prefer:
-methods with a clear name that fits its single purpose well. 
+methods with a clear name that fits its single purpose well.
 These methods are L</lighten>, L</darken>, L</saturate>, L</desaturate>, L</tint>, L</tone>, L</shade>,
 but also L</lightness>, L</saturation> and L</hue>. All their functionality
 can be achieved without any effort by using L</derive> and L</mix>.
@@ -39,10 +40,10 @@ So strictly speaking programmers would just need L</apply> and L</derive>,
 but luckily this library is not only about functionality but also convenience.
 
 The methods can also be divided into three groups, just by looking
-at their signature. The first seven methods: L</lighten>, L</darken>, 
+at their signature. The first seven methods: L</lighten>, L</darken>,
 L</saturate>, L</desaturate>, L</tint>, L</tone> and L</shade>
-accept beside L<in|Graphics::Toolkit::Color::Manual::Argument/in> and 
-L<raw|Graphics::Toolkit::Color::Manual::Argument/raw> also the argument 
+accept beside L<in|Graphics::Toolkit::Color::Manual::Argument/in> and
+L<raw|Graphics::Toolkit::Color::Manual::Argument/raw> also the argument
 L<by|Graphics::Toolkit::Color::Manual::Argument/by> (0..1),
 which is required and the default argument there.
 Default argument refers to the habit of all GTC methods to accept
@@ -51,42 +52,42 @@ for providing the most important, named argument, the default argument.
 
 The second group consists of: L</lightness>, L</saturation>  and L</hue>, which
 additionally accept L<set|Graphics::Toolkit::Color::Manual::Argument/set> (number)
-L<multiply|Graphics::Toolkit::Color::Manual::Argument/multiply> (number) and 
+L<multiply|Graphics::Toolkit::Color::Manual::Argument/multiply> (number) and
 C<origin> (number or string constant).
 For them C<set> is the default argument but none is required.
-L</derive> is very similar, but with more powerful C<set>, C<multiply> 
-and C<by> arguments and it additionally accepts the 
+L</derive> is very similar, but with more powerful C<set>, C<multiply>
+and C<by> arguments and it additionally accepts the
 L<Graphics::Toolkit::Color::Manual::Argument/range> argument.
 
-The third group consists of the four methods: L</apply>, L</random>, 
+The third group consists of the four methods: L</apply>, L</random>,
 L</mix> and L</invert> which do not fit into a simple pattern of arguments.
 
-All fourteen color calculation methods have in common that they accept the arguments 
-L<in|Graphics::Toolkit::Color::Manual::Argument/in> (color space name) and 
+All fourteen color calculation methods have in common that they accept the arguments
+L<in|Graphics::Toolkit::Color::Manual::Argument/in> (color space name) and
 L<raw|Graphics::Toolkit::Color::Manual::Argument/raw> (pseudo bool).
 
-C<in> sets the color space the operation is computed in, which in most 
-cases defaults to the perceptually uniform 
+C<in> sets the color space the operation is computed in, which in most
+cases defaults to the perceptually uniform
 L<OKHSL|Graphics::Toolkit::Color::Manual::Space/OKHSL> space.
 Only L</tint>, L</tone>, L</shade>, L<mix> and L<random> default to
 L<OKLAB|Graphics::Toolkit::Color::Manual::Space/OKLAB>
-for more meaningful results and L</tone_curve> defaults to 
-L<LinearRGB|Graphics::Toolkit::Color::Manual::Space/LinearRGB> since 
+for more meaningful results and L</tone_curve> defaults to
+L<LinearRGB|Graphics::Toolkit::Color::Manual::Space/LinearRGB> since
 this is most likely the space you want to apply a gamma value to.
 The selection of color spaces is restricted for some methods, that rely
 on the existence of an axis with a certain L<role|Graphics::Toolkit::Color::Manual::Space/FAMILY>.
-L</lighten>, L</darken> and L</lightness> need a I<lightness> axis (present in 
-L<LAB|Graphics::Toolkit::Color::Manual::Space/LAB-family> and 
+L</lighten>, L</darken> and L</lightness> need a I<lightness> axis (present in
+L<LAB|Graphics::Toolkit::Color::Manual::Space/LAB-family> and
 L<HSL|Graphics::Toolkit::Color::Manual::Space/HSL-family> spaces)
 and L</saturate>, L</desaturate> and L</saturation> need a I<saturation> axis
-(present in L<HSL|Graphics::Toolkit::Color::Manual::Space/HSL-family> and 
-L<HSV|Graphics::Toolkit::Color::Manual::Space/HSV-family> spaces). 
+(present in L<HSL|Graphics::Toolkit::Color::Manual::Space/HSL-family> and
+L<HSV|Graphics::Toolkit::Color::Manual::Space/HSV-family> spaces).
 
-C<raw> defaults to false (0), which allows the method to clamp the color 
+C<raw> defaults to false (0), which allows the method to clamp the color
 values into an acceptable range before delivering the result. Set C<raw> to 1 in order
 to get the unaltered result that might be less useful and cause issues later.
 
-=head2 lighten 
+=head2 lighten
 
 C<lighten> produces a color that is brighter than the given one, as long as the argument
 is positive ( &gt; 0). It simply adds to the lightness value (0..1) of the calling color the given number.
@@ -233,7 +234,7 @@ Logically it can only calculated C<in> a color space which has an axis with a I<
 
 =head2 hue
 
-  
+
 =head2 derive
 
 C<derive> lets you calculate any color based on basic math (C<set>, C<multiply> and C<add>
@@ -254,7 +255,7 @@ of the input (C<new>) or output (C<values>). If no ranges are set,
 the default ranges of the selected or deduced space are in effect.
 
   my $color = color( 20, 0, 40 );                   # new color from RGB (red, green, blue) values
-  my $c = $color->derive( set => {red => 30} );     # same as $c = color(30, 0, 40); 
+  my $c = $color->derive( set => {red => 30} );     # same as $c = color(30, 0, 40);
   my $c = $color->derive( multiply => {r => 2} );   # same as $c = color(40, 0, 40); # 40 = 20 * 2
   my $c = $color->derive( add => {red => 30} );     # same as $c = color(50, 0, 40); # 50 = 20 + 30
   # set green to max value: which is 1 in normal range (0..1) and 255 in RGB default range (0..255)
@@ -267,17 +268,17 @@ the default ranges of the selected or deduced space are in effect.
 
 =head2 invert
 
-C<invert> computes a new color, where all or some values are inverted 
+C<invert> computes a new color, where all or some values are inverted
 according to the ranges of the chosen color space. To invert means in
 a Euclidean space that the value has after the operation the same
 absolute difference to the maximal value as it had before the operation to
 the minimal value. On an angular axis it is a rotation of 180 degrees,
-which means adding half the maximum. The method accepts three named 
-arguments: C<only>, C<raw> and C<in>. The first one can be provided as a 
+which means adding half the maximum. The method accepts three named
+arguments: C<only>, C<raw> and C<in>. The first one can be provided as a
 positional argument if it is the only one (default argument).
 
 L<only|Graphics::Toolkit::Color::Manual::Argument/only> restricts the
-operation to the axes named by C<only> (long or short axis name). 
+operation to the axes named by C<only> (long or short axis name).
 You may provide several axis names within an ARRAY reference, as long
 they belong to one color space. The default is to invert all values of a color.
 
@@ -289,7 +290,7 @@ is already out of range.
 L<in|Graphics::Toolkit::Color::Manual::Argument/in> sets the color space
 the values will be inverted in, which is per default I<OKHSL>. But please
 note that the method tries to get hints from the C<only> argument in order
-to determine the color space. There will be an 
+to determine the color space. There will be an
 L<error|Graphics::Toolkit::Color::Manual::Error>
 if the axis names provided by C<only> do not match the space given by C<in>.
 
@@ -302,7 +303,7 @@ if the axis names provided by C<only> do not match the space given by C<in>.
     $yellow->invert( in => 'HSL', only => [qw/s l/] ); # invert only saturation and lightness
     $yellow->derive( x=> {s=>-1, l=>-1}, add=> {s=>1, l=>1}, in=> 'HSL', range=> 1 ); # same result
 
-    
+
 =head2 random
 
 C<random>
@@ -316,7 +317,7 @@ C<spread>
 =head2 apply
 
 C<apply> calculates a gamma correction, which is just a power function on
-normalized color values (range 0 .. 1). Gamma is in this context the name 
+normalized color values (range 0 .. 1). Gamma is in this context the name
 of a variable that contains the power. (C<$value = $value ** $gamma;>)
 The method expects two named arguments: C<gamma> and C<in>. The first one
 is required and second one is optional. There is no rule that allows for
@@ -324,21 +325,21 @@ a lone positional argument.
 
 C<gamma> has to be either a floating point number or a HASH reference
 that contains a gamma value per axis. Long or short axis names can be used
-as keys. A gamma correction is reversed with the same function, 
-just with an inverted gamma value (C<1 / $gamma>). Even if some 
+as keys. A gamma correction is reversed with the same function,
+just with an inverted gamma value (C<1 / $gamma>). Even if some
 implementations apply the inverted gamma, GTC uses the gamma value as given,
 to not further complicate things because there is no I<'invert'> argument.
 Just prepend the C<gamma> with C<< 1 / >>.
 
 L<in|Graphics::Toolkit::Color::Manual::Argument/in> sets the color space
 the values will be first converted to. Then these values will be normalized,
-before the gamma value is applied. C<in> defaults to 
+before the gamma value is applied. C<in> defaults to
 L<LinearRGB|Graphics::Toolkit::Color::Manual::Space/LinearRGB>
 since this is the default IO space with gamma removed, ready for a custom
-gamma correction. Applying gamma makes only sense in Euclidean spaces 
+gamma correction. Applying gamma makes only sense in Euclidean spaces
 with the origin in one corner of the space like I<RGB> or I<CIEXYZ>.
-These are with minor exceptions only the spaces from the 
-L<RGB|Graphics::Toolkit::Color::Manual::Space/RGB> family, since even 
+These are with minor exceptions only the spaces from the
+L<RGB|Graphics::Toolkit::Color::Manual::Space/RGB> family, since even
 I<LAB> type spaces do not fit. They are Euclidean, but their origin is not
 in one corner but the center of one face.
 
@@ -351,18 +352,18 @@ in one corner but the center of one face.
 
 C<mix> creates a new color, that has the average values between the calling
 object and another color (or several colors). It accepts four named
-arguments: C<to>, C<by>, C<raw> and C<in>, but only the first one is required 
+arguments: C<to>, C<by>, C<raw> and C<in>, but only the first one is required
 and can be also provided as the only positional argument. For compatibility
 C<amount> can be used as an alias for C<by>.
 
-The L<to|Graphics::Toolkit::Color::Manual::Argument/to> argument works 
+The L<to|Graphics::Toolkit::Color::Manual::Argument/to> argument works
 like in other methods, with the exception that it also accepts an ARRAY
 ref (square brackets) with several color definitions or GTC color objects.
 
 L<by|Graphics::Toolkit::Color::Manual::Argument/by> designates the mix amount
 of the other color(s) (C<to>) in percent.
 A value of 0.2 means that the other color or any of the other colors gets 20%.
-The calling color receives whatever is left percentage wise, which might be nothing. 
+The calling color receives whatever is left percentage wise, which might be nothing.
 Per default C<mix> computes a 50-50 (1:1 or 0.5-0.5) mix between all involved colors.
 If C<to> has several colors assigned, then also C<by> might receive an ARRAY
 reference with several percentage values that have to be provided in the same
@@ -371,8 +372,8 @@ then only the ratio between the other colors gets preserved and the caller
 gets overlooked.
 
 L<raw|Graphics::Toolkit::Color::Manual::Argument/raw> defaults to false,
-which allows C<mix> to clamp the result values into range. C<mix> can 
-only create an out of range color if some of the input color(s) are 
+which allows C<mix> to clamp the result values into range. C<mix> can
+only create an out of range color if some of the input color(s) are
 already out of range.
 
 L<in|Graphics::Toolkit::Color::Manual::Argument/in> sets the color space

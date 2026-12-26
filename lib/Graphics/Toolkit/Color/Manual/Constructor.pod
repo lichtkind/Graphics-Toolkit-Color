@@ -116,7 +116,7 @@ like the L<color|Graphics::Toolkit::Color::Manual::Argument/color> argument
 of the constructor. You cannot use the arguments C<range> and C<raw> 
 here but all the color definition L<formats|Graphics::Toolkit::Color::Manual::Format>
 the constructor L</new> accepts, including I<list>, which cannot work for
-the constructor argument C<color>, which has to take scalar values.
+the constructor argument C<color>, that has to take scalar values.
 
     use Graphics::Toolkit::Color qw/color/;
     my $green = color('green');

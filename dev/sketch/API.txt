@@ -17,4 +17,3 @@ Für eine Achse mit dem Bereich min..max:
 ├────────┼──────────────────────────────────────────────────┼─────────────────────────────┤
 
 Default ist die Zahl 0|min
-

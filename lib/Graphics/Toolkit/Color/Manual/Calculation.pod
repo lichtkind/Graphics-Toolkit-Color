@@ -12,7 +12,7 @@ which in some fashion is related to the current one (caller or invocant):
 L</lighten>, L</darken>, L</saturate>, L</desaturate>, L</tint>, L</tone>, L</shade>,
 L</lightness>, L</saturation>, L</hue>, L</derive>,
 L</invert>, L</apply>, L</random> and L</mix>.
-Because caller and result are GTC objects, chaining like this is possible:
+Because caller and result of these methods are GTC objects, chaining like this is possible:
 
     $color->derive( set => {saturation => 5} )->invert->mix( to => 'green' );
 
@@ -229,6 +229,9 @@ Logically it can only calculated C<in> a color space which has an axis with a I<
   $midblue->saturation( multiply => 0 );            # grey (0% saturation)
   $midblue->saturation( multiply => 7 );            # pure blue (clamped at 100% saturation)
   $midblue->saturation( multiply => 5, raw => 1 );  # 20% * 6 = 120% saturation (virtual color)
+
+
+=head2 hue
 
   
 =head2 derive

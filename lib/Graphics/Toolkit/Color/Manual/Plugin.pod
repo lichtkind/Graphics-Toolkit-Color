@@ -97,8 +97,8 @@ C<spow> or matrix multiplication can be imported from C<GTC::Space>.
            convert => {RGB => [\&from_demo, \&to_demo]}, # converter CODE, required !
             format => {'hex_string'=> [\&hex_from_tuple,\&tuple_from_hex]}, # custom IO format
         constraint => {cone => {checker => '$_[0][1] + $_[0][2] <= 1',
-	                           error    => 'The sum of whiteness and blackness can not exceed 100%.',
-		                       remedy   => 'my $s = $_[0][1] + $_[0][2];[$_[0][0], $_[0][1]/$s, $_[0][2]/$s]', }},
+                               error    => 'The sum of whiteness and blackness can not exceed 100%.',
+                               remedy   => 'my $s = $_[0][1] + $_[0][2];[$_[0][0], $_[0][1]/$s, $_[0][2]/$s]', }},
     );
 
 
